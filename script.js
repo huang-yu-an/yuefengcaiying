@@ -14,6 +14,31 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // 手机/桌面浏览器会记住上次滚动位置，这里强制每次打开都从顶部开始。
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  function resetInitialScroll() {
+    if (window.location.hash) {
+      try {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (error) {}
+    }
+
+    var root = document.documentElement;
+    var previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousBehavior;
+  }
+
+  resetInitialScroll();
+  window.addEventListener('pageshow', resetInitialScroll);
+  window.addEventListener('load', function () {
+    window.setTimeout(resetInitialScroll, 0);
+  });
+
   function closeMenu() {
     document.body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
