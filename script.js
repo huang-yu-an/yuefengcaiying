@@ -76,4 +76,36 @@
       item.classList.add('is-visible');
     });
   }
+
+  var newyear = document.getElementById('newyear');
+  if (newyear && !reduceMotion) {
+    var newyearSeen = false;
+    try {
+      newyearSeen = sessionStorage.getItem('yf-newyear-2027') === '1';
+    } catch (error) {}
+
+    var forceNewyear = /[?&]greet=1/.test(window.location.search);
+    if (!newyearSeen || forceNewyear) {
+      newyear.classList.add('is-active');
+      try {
+        sessionStorage.setItem('yf-newyear-2027', '1');
+      } catch (error) {}
+
+      var newyearTimer = window.setTimeout(function () {
+        newyear.classList.remove('is-active');
+      }, 3800);
+
+      var dismissNewyear = function () {
+        window.clearTimeout(newyearTimer);
+        newyear.classList.remove('is-active');
+      };
+
+      newyear.addEventListener('click', dismissNewyear);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          dismissNewyear();
+        }
+      });
+    }
+  }
 })();
