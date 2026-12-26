@@ -1417,6 +1417,7 @@ body.reveal-ready .reveal.is-visible {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow: hidden;
   background:
     radial-gradient(circle at 50% 42%, rgba(126, 32, 26, 0.97) 0%, rgba(34, 11, 11, 0.98) 54%, rgba(7, 7, 9, 0.99) 100%);
   opacity: 0;
@@ -1434,6 +1435,7 @@ body.reveal-ready .reveal.is-visible {
 
 .newyear-card {
   position: relative;
+  z-index: 2;
   width: min(500px, 88vw);
   padding: 50px 36px 38px;
   overflow: hidden;
@@ -1450,6 +1452,12 @@ body.reveal-ready .reveal.is-visible {
 .newyear.is-active .newyear-card {
   transform: none;
   opacity: 1;
+}
+
+.newyear.is-sheep-only .newyear-card {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.97);
+  pointer-events: none;
 }
 
 .newyear-cmyk {
@@ -1544,6 +1552,101 @@ body.reveal-ready .reveal.is-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .newyear {
+    display: none;
+  }
+}
+
+
+/* 羊年动画：卡通羊满屏奔跑 */
+.newyear-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.newyear-sheep {
+  position: absolute;
+  left: -190px;
+  top: var(--top);
+  z-index: 1;
+  width: clamp(56px, 9vw, var(--size));
+  opacity: var(--op, 0.9);
+  animation: sheep-run var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.newyear-sheep svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+  transform-origin: 50% 85%;
+  animation: sheep-bob 0.26s ease-in-out infinite alternate;
+}
+
+.sheep-1 { --top: 8%;  --size: 160px; --dur: 3.8s; --delay: 0.10s; --op: 0.96; }
+.sheep-2 { --top: 18%; --size: 102px; --dur: 2.9s; --delay: 0.45s; --op: 0.72; }
+.sheep-3 { --top: 78%; --size: 150px; --dur: 3.5s; --delay: 0.70s; --op: 0.96; }
+.sheep-4 { --top: 68%; --size: 112px; --dur: 3.0s; --delay: 1.10s; --op: 0.82; }
+.sheep-5 { --top: 28%; --size: 90px;  --dur: 2.6s; --delay: 0.20s; --op: 0.62; }
+.sheep-6 { --top: 88%; --size: 86px;  --dur: 2.7s; --delay: 0.80s; --op: 0.78; }
+.sheep-7 { --top: 58%; --size: 128px; --dur: 3.3s; --delay: 0.35s; --op: 0.88; }
+.sheep-8 { --top: 46%; --size: 104px; --dur: 2.8s; --delay: 1.20s; --op: 0.66; }
+.sheep-9 { --top: 36%; --size: 146px; --dur: 3.6s; --delay: 0.60s; --op: 0.80; }
+.sheep-10 { --top: 90%; --size: 96px; --dur: 2.8s; --delay: 1.00s; --op: 0.65; }
+.sheep-11 { --top: 4%;  --size: 112px; --dur: 3.1s; --delay: 0.55s; --op: 0.70; }
+.sheep-12 { --top: 14%; --size: 86px;  --dur: 2.4s; --delay: 1.35s; --op: 0.58; }
+.sheep-13 { --top: 24%; --size: 122px; --dur: 3.3s; --delay: 0.15s; --op: 0.78; }
+.sheep-14 { --top: 40%; --size: 92px;  --dur: 2.7s; --delay: 1.55s; --op: 0.62; }
+.sheep-15 { --top: 52%; --size: 138px; --dur: 3.7s; --delay: 0.25s; --op: 0.84; }
+.sheep-16 { --top: 64%; --size: 96px;  --dur: 2.9s; --delay: 1.75s; --op: 0.68; }
+.sheep-17 { --top: 74%; --size: 116px; --dur: 3.2s; --delay: 0.95s; --op: 0.74; }
+.sheep-18 { --top: 84%; --size: 78px;  --dur: 2.5s; --delay: 1.15s; --op: 0.60; }
+.sheep-19 { --top: 2%;  --size: 90px;  --dur: 2.8s; --delay: 0.05s; --op: 0.55; }
+.sheep-20 { --top: 12%; --size: 108px; --dur: 3.0s; --delay: 0.62s; --op: 0.66; }
+.sheep-21 { --top: 22%; --size: 76px;  --dur: 2.3s; --delay: 1.42s; --op: 0.52; }
+.sheep-22 { --top: 32%; --size: 100px; --dur: 2.6s; --delay: 0.32s; --op: 0.62; }
+.sheep-23 { --top: 42%; --size: 84px;  --dur: 2.2s; --delay: 1.85s; --op: 0.50; }
+.sheep-24 { --top: 52%; --size: 118px; --dur: 3.2s; --delay: 0.82s; --op: 0.68; }
+.sheep-25 { --top: 62%; --size: 78px;  --dur: 2.4s; --delay: 1.62s; --op: 0.52; }
+.sheep-26 { --top: 72%; --size: 100px; --dur: 2.7s; --delay: 0.52s; --op: 0.62; }
+.sheep-27 { --top: 82%; --size: 84px;  --dur: 2.3s; --delay: 1.32s; --op: 0.50; }
+.sheep-28 { --top: 92%; --size: 70px;  --dur: 2.5s; --delay: 0.22s; --op: 0.46; }
+
+@keyframes sheep-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 380px));
+  }
+}
+
+@keyframes sheep-bob {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 620px) {
+  .newyear-sheep {
+    width: clamp(48px, 12vw, var(--size));
+  }
+
+  .sheep-19,
+  .sheep-20,
+  .sheep-21,
+  .sheep-22,
+  .sheep-23,
+  .sheep-24,
+  .sheep-25,
+  .sheep-26,
+  .sheep-27,
+  .sheep-28 {
     display: none;
   }
 }

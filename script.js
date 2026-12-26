@@ -91,11 +91,16 @@
         sessionStorage.setItem('yf-newyear-2027', '1');
       } catch (error) {}
 
+      var newyearCardOut = window.setTimeout(function () {
+        newyear.classList.add('is-sheep-only');
+      }, 3000);
+
       var newyearTimer = window.setTimeout(function () {
         newyear.classList.remove('is-active');
-      }, 3800);
+      }, 5600);
 
       var dismissNewyear = function () {
+        window.clearTimeout(newyearCardOut);
         window.clearTimeout(newyearTimer);
         newyear.classList.remove('is-active');
       };
