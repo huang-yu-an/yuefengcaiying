@@ -93,11 +93,11 @@
 
       var newyearCardOut = window.setTimeout(function () {
         newyear.classList.add('is-sheep-only');
-      }, 3000);
+      }, 4000);
 
       var newyearTimer = window.setTimeout(function () {
         newyear.classList.remove('is-active');
-      }, 5600);
+      }, 6000);
 
       var dismissNewyear = function () {
         window.clearTimeout(newyearCardOut);

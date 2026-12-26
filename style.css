@@ -1437,7 +1437,7 @@ body.reveal-ready .reveal.is-visible {
   position: relative;
   z-index: 2;
   width: min(500px, 88vw);
-  padding: 50px 36px 38px;
+  padding: 46px 36px 34px;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -1517,14 +1517,30 @@ body.reveal-ready .reveal.is-visible {
   opacity: 1;
 }
 
+.newyear-greet {
+  margin: 22px 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
 .newyear-title {
-  margin: 20px 0 14px;
+  margin: 2px 0 16px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  font-size: clamp(2.2rem, 4.8vw, 3.2rem);
   line-height: 1.2;
   letter-spacing: 0.12em;
   color: var(--ink);
+}
+
+.newyear-bless {
+  max-width: 25em;
+  margin: 0 auto 20px;
+  font-size: 13.5px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: #4a453c;
 }
 
 .newyear-sub {
@@ -1536,7 +1552,12 @@ body.reveal-ready .reveal.is-visible {
 
 @media (max-width: 620px) {
   .newyear-card {
-    padding: 42px 22px 32px;
+    padding: 38px 20px 28px;
+  }
+
+  .newyear-bless {
+    font-size: 12.5px;
+    line-height: 1.85;
   }
 
   .newyear-seal {
