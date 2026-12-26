@@ -1671,3 +1671,81 @@ body.reveal-ready .reveal.is-visible {
     display: none;
   }
 }
+
+
+/* 首页藏头诗 */
+.poem {
+  padding: clamp(64px, 8vw, 104px) 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.poem-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin-bottom: 34px;
+}
+
+.poem-kicker {
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.poem-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.poem-note {
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.poem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 56px;
+}
+
+.poem-grid p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.poem-grid span {
+  margin-right: 0.08em;
+  font-size: 1.2em;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .poem-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .poem-head {
+    align-items: flex-start;
+  }
+
+  .poem-note {
+    padding-bottom: 0;
+  }
+}
