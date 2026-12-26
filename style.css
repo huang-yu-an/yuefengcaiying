@@ -1692,7 +1692,15 @@ body.reveal-ready .reveal.is-visible {
 }
 
 .hero-poem .poem-first {
-  color: #e7c46a;
+  color: #e6483a;
+}
+
+.hero-poem .poem-first.rainbow {
+  background-image: linear-gradient(180deg, #ff5c5c 0%, #ffb347 18%, #ffe95c 36%, #62d56b 54%, #4cc9f0 72%, #8a6cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 @media (max-width: 920px) {
